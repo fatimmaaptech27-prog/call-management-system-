@@ -1,0 +1,248 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf3fa;
+    color: #20364c;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    letter-spacing: 4px;
+}
+
+header h1 span {
+    color: #1688e8;
+}
+
+header p {
+    margin-top: 8px;
+    color: #62788c;
+}
+
+.game-wrapper {
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+}
+
+.dashboard {
+    display: flex;
+    justify-content: space-around;
+    background: white;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 15px #263c5015;
+}
+
+.dashboard small {
+    color: #7b8fa1;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.dashboard h2 {
+    margin-top: 5px;
+    font-size: 22px;
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    height: 580px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #333;
+    box-shadow: 0 10px 30px #263c5030;
+}
+
+.road {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: #35393e;
+    overflow: hidden;
+}
+
+.road::before,
+.road::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: #f5f5f5;
+    z-index: 2;
+}
+
+.road::before {
+    left: 12px;
+}
+
+.road::after {
+    right: 12px;
+}
+
+.lane-markings {
+    position: absolute;
+    top: -100%;
+    bottom: -100%;
+    left: 33.33%;
+    width: 33.33%;
+    border-left: 4px dashed #e6e6e6;
+    border-right: 4px dashed #e6e6e6;
+    opacity: 0.85;
+}
+
+.car {
+    position: absolute;
+    width: 48px;
+    height: 88px;
+    border-radius: 45% 45% 18% 18%;
+    border: 2px solid #111;
+    z-index: 3;
+}
+
+.player-car {
+    background: linear-gradient(
+        90deg,
+        #0755a1,
+        #1688e8,
+        #55b6ff,
+        #0755a1
+    );
+    bottom: 25px;
+    left: calc(50% - 24px);
+    box-shadow: 0 4px 10px #0008;
+}
+
+.car::before,
+.car::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 22px;
+    background: #17191b;
+    border-radius: 3px;
+    top: 25px;
+    z-index: -1;
+}
+
+.car::before {
+    left: -7px;
+}
+
+.car::after {
+    right: -7px;
+}
+
+.car-window {
+    position: absolute;
+    left: 7px;
+    width: 30px;
+    background: linear-gradient(135deg, #b6e3f7, #263d53);
+    border: 2px solid #172b40;
+    border-radius: 6px;
+}
+
+.front-window {
+    top: 14px;
+    height: 21px;
+}
+
+.back-window {
+    bottom: 12px;
+    height: 17px;
+}
+
+.car-light {
+    position: absolute;
+    bottom: 4px;
+    width: 9px;
+    height: 5px;
+    background: #ffefb2;
+    border-radius: 3px;
+}
+
+.left-light {
+    left: 5px;
+}
+
+.right-light {
+    right: 5px;
+}
+
+.enemy-car {
+    position: absolute;
+    top: -100px;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: #101c2cce;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    padding: 25px;
+}
+
+.overlay h2 {
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.overlay p {
+    margin: 15px 0 25px;
+    line-height: 1.6;
+    color: #d5e2ef;
+}
+
+.overlay button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 7px;
+    background: #1688e8;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.overlay button:hover {
+    background: #0868bd;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 5px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #62788c;
+}
+
+@media (max-width: 450px) {
+    .game-container {
+        height: 520px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
